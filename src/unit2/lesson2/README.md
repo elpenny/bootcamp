@@ -13,7 +13,7 @@ An index is a data structure which the RavenDB engine uses to perform all querie
 Thanks to this data structure, RavenDB can quickly locate data without having
 to search every document in the database.
 
-RavenDB has two search engines for indexes: [Corax](https://docs.ravendb.net/indexes/search-engine/corax), RavenDB's own engine, which new indexes use by default, and Lucene.Net, a C# port of the Lucene search engine library (RavenDB uses [its own fork](https://github.com/ravendb/lucenenet)). You can choose the engine per index, but the default is fine for everything in this bootcamp.
+RavenDB has two search engines for indexes: [Corax](https://docs.ravendb.net/indexes/search-engine/corax), RavenDB's own engine, and Lucene.Net, a C# port of the Lucene search engine library (RavenDB uses [its own fork](https://github.com/ravendb/lucenenet)). Which one new indexes use by default depends on your server, and you can also choose the engine per index. Either is fine for everything in this bootcamp.
 
 ## The `Map` Function
 

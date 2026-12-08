@@ -38,10 +38,14 @@ by scrolling down, or by checking `Subscriptions` under `Filter by category`.
 RavenDB asks you for a Task Name (let's call it `Big Orders`) and a query. Let's use the very
 same query as before.
 
+> Without a license, the Studio shows a warning that your license doesn't support processing
+> document revisions in subscriptions. That's an advanced option this lesson doesn't use, so you
+> can ignore it.
+
 ![Big orders](media/big_orders.png)
 
-You can try the subscription before saving it: open the test area and click `Run Test` to see
-which documents match.
+You can try the subscription before saving it: click `Test Subscription` to open the test area,
+then click `Run Test` to see which documents match.
 
 Save it!
 
