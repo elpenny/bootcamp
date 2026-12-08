@@ -18,7 +18,7 @@ statements.
 UPDATE Products SET Price = Price * 1.1 WHERE Discontinued = false;
 ```
 
-Many NoSQL databases don't support set based operations like these.
+Many NoSQL databases don't support set based operations like these. RavenDB is not one of them.
 
 ## RavenDB Approach for Batch Operations
 
