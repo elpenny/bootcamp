@@ -34,14 +34,13 @@ by the session.
 This exercise picks up right where the previous one in the last lesson left off.
 
 Change your program to call the `Load` method two times passing the same
-value as the parameter. Then, use the `Debug.Assert` method to confirm the
-resulting objects are the same (add `using System.Diagnostics;` at the top of `Program.cs`).
+value as the parameter. Then, print whether the resulting objects are the same.
 
 ````csharp
 using var session = DocumentStoreHolder.Store.OpenSession();
 var p1 = session.Load<Product>("products/1-A");
 var p2 = session.Load<Product>("products/1-A");
-Debug.Assert(ReferenceEquals(p1, p2));
+Console.WriteLine(ReferenceEquals(p1, p2)); // True
 ````
 
 

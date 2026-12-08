@@ -121,31 +121,30 @@ Sometimes you would like to get only the metadata information. It's easy with Ra
 This exercise picks up right where previous one left off. Replace the content of `Program.cs` with:
 
 ````csharp
-using Raven.Client.Documents.Commands;
-using Sparrow.Json;
+using Raven.Client.Documents;
+using Raven.Client.Documents.Queries;
 
 using var session = DocumentStoreHolder.Store.OpenAsyncSession();
 
-var command = new GetDocumentsCommand(
-    DocumentStoreHolder.Store.Conventions, "products/1-A", includes: null, metadataOnly: true);
+var metadata = await session.Query<Product>()
+    .Where(p => p.Id == "products/1-A")
+    .Select(p => RavenQuery.Metadata(p))
+    .FirstAsync();
 
-await session.Advanced.RequestExecutor.ExecuteAsync(command, session.Advanced.Context);
-
-var result = (BlittableJsonReaderObject)command.Result.Results[0];
-var metadata = (BlittableJsonReaderObject)result["@metadata"];
-
-foreach (var propertyName in metadata.GetPropertyNames())
+foreach (var (key, value) in metadata)
 {
-    metadata.TryGet<object>(propertyName, out var value);
-    Console.WriteLine($"{propertyName}: {value}");
+    Console.WriteLine($"{key}: {value}");
+}
+
+public class Product
+{
+    public string? Id { get; set; }
 }
 ````
 
-Instead of the session's `LoadAsync`, this sends a low-level command directly to the server.
-`GetDocumentsCommand` needs the store's conventions, the document ID, the IDs of documents to
-include (none here), and `metadataOnly: true` to get only the metadata.
-
-Don't be afraid of these new types. Take your time to get comfortable with it.
+This is a projection, like the ones you saw in [Unit 2, Lesson 6](../../unit2/lesson6/README.md):
+`RavenQuery.Metadata(p)` asks the server to return only the metadata of the matching document,
+so the document itself never leaves the server.
 
 ## Great Job! 
 

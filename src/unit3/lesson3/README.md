@@ -21,8 +21,9 @@ There is an exhaustive list of RavenDB operations available in the [official doc
 
 ## First-Time Using RavenDB Operations and Commands
 
-You already used a command in the [previous lesson](../lesson2/README.md) to get
-the metadata information from the server. Let's recall it.
+In the [previous lesson](../lesson2/README.md) you got the metadata of a document using a query.
+Let's do the same with a command, to see what the low-level API looks like. It sends a request
+directly to the server, without the session's identity map or LINQ:
 
 ````csharp
 using Raven.Client.Documents.Commands;
@@ -45,7 +46,10 @@ foreach (var propertyName in metadata.GetPropertyNames())
 }
 ````
 
-The `GetDocumentsCommand` method exposes a low-level way to get the metadata from a potentially large document without loading it.
+`GetDocumentsCommand` needs the store's conventions, the document ID, the IDs of documents to
+include (none here), and `metadataOnly: true` to get only the metadata. The result comes back as
+`BlittableJsonReaderObject`, RavenDB's internal JSON format, instead of your C# classes. You
+rarely need this level of control, but it's there when the session can't do what you need.
 
 ## Exercise: Adding an order's line into an order document without loading the entire document
 
@@ -138,7 +142,9 @@ Remember to have started the RavenDB server.
 
 ### Step 3: Update the document using a `PatchCommand`
 
-It's easy to change the document.
+It's easy to change the document. A patch performs a partial document update on the server:
+instead of loading the whole order, adding a line and saving it back, you send a small JavaScript
+script that runs on the server and changes only what it needs to.
 
 We can use the untyped API, which is useful when you don't have
 C# types to represent your model. Replace the content of `Program.cs` with:
@@ -172,8 +178,8 @@ session.Advanced.Defer(new PatchCommandData(
 await session.SaveChangesAsync();
 ````
 
-In this example, you used the `Patch` command which performs partial document updates without having to load,
-modify, and save a full document. The `Script` needs to be in JavaScript.
+The `Script` is JavaScript: `this` is the document being patched, and `args` holds the `Values`
+you pass in.
 
 You can use the typed version as well:
 

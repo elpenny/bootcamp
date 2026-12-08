@@ -86,7 +86,8 @@ need to answer the questions. More information is available in the [official doc
 
 Without a license, RavenDB runs under the AGPLv3 license with some restrictions. Among others,
 the server uses at most 3 CPU cores and 6 GB of RAM, you can't build a cluster, you can keep at
-most 2 revisions of a document, and the Studio is only available for a limited time.
+most 2 revisions of a document, and the Studio only works for a limited time after the server
+first starts (a notification in the Studio shows the exact date).
 
 The free Developer license removes these restrictions on your development machine (it's not for
 production use). You will need it for Unit 4 (clusters), and because of the Studio time limit,

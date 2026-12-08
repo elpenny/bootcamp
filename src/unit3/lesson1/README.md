@@ -81,6 +81,7 @@ replace the content of `Program.cs` with:
 ```csharp
 using NorthwindModels;
 
+// DocumentStoreHolder comes from DocumentStoreHolder.cs (Unit 1, Lesson 4)
 using var session = DocumentStoreHolder.Store.OpenAsyncSession();
 
 var revisions = await session.Advanced.Revisions

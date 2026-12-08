@@ -30,9 +30,8 @@ var results = await session
     .ToListAsync();
 ```
 
-As in index definitions ([Lesson 3](../lesson3/README.md)), the projection runs on the server,
-so the `!` in `x.Address!` is only there to keep the compiler from warning that `Address` could
-be `null`.
+The projection runs on the server, where a missing `Address` doesn't cause an error. The `!` in
+`x.Address!` only keeps the compiler from warning that `Address` could be `null`.
 
 The related RQL is pretty simple as well:
 

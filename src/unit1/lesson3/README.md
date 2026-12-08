@@ -136,7 +136,10 @@ public class Product
 ````
 
 > The `?` marks the properties as nullable. New .NET projects warn you about properties that
-> could be `null`, and since RavenDB is schemaless, any field can be missing from a document.
+> could be `null`. Since RavenDB is schemaless, a field can be missing from a document or be
+> `null` (for example, `Line2` in Northwind addresses). `Id` is `null` only for a new object that
+> you haven't stored yet: RavenDB fills it in when you store the object, and always sets it when
+> you load a document.
 
 That's good enough if you just want to load partial information of the documents.
 But you should always define or model classes as complete as possible.

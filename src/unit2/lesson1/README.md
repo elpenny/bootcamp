@@ -102,6 +102,7 @@ with the following:
 ````csharp
 using Raven.Client.Documents;
 
+// DocumentStoreHolder comes from DocumentStoreHolder.cs (Unit 1, Lesson 4)
 using var session = DocumentStoreHolder.Store.OpenAsyncSession();
 
 var orderIds = await (

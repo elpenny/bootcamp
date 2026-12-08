@@ -20,7 +20,8 @@ occurs?
 
 ## Exercise: Creating a Data Subscription
 
-> Subscription workers connect to RavenDB's TCP port (`38888`), not only the HTTP port. If you
+> Subscription workers use both of RavenDB's ports: they talk to the server over HTTP (`8080`),
+> then receive the documents over a TCP connection (`38888`). If you
 > run RavenDB in Docker, the container needs `-p 38888:38888`, as in the
 > [Unit 1, Lesson 1](../../unit1/lesson1/README.md) command. If you started your container
 > without it, recreate it with that command (your data is kept in the volumes). Otherwise the
@@ -89,6 +90,10 @@ public static class DocumentStoreHolder
 ### Step 3: Subscribing...
 
 Subscriptions are consumed by processing batches of documents received from the server.
+Unlike the Changes API from the [previous lesson](../lesson5/README.md), a subscription is
+persistent: the server remembers how far it has been processed, so no documents are missed while
+the worker is offline. The Changes API only notifies clients that are connected when a change happens.
+
 We need to get an instance of `SubscriptionWorker`. Replace the content of `Program.cs` with:
 
 ```csharp
@@ -128,7 +133,8 @@ public class Order
 }
 ```
 
-The worker only needs the properties you use, so the `Order` class has just the `Id`.
+You don't need a complete model here: the client fills in only the properties your class has,
+and this example only prints the `Id`.
 
 ## How Data Subscriptions Work
 
